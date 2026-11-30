@@ -1,0 +1,439 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>SpamShield AI — Next-Gen SMS Spam & Phishing Detector</title>
+  <meta name="description" content="AI-powered SMS spam and phishing detection system with real-time heuristic analysis and ML confidence scoring.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <!-- Background Ambient Glows -->
+  <div class="ambient-glow glow-1" aria-hidden="true"></div>
+  <div class="ambient-glow glow-2" aria-hidden="true"></div>
+
+  <!-- Header / Navigation -->
+  <header class="navbar">
+    <div class="nav-content">
+      <div class="brand">
+        <div class="brand-icon">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/>
+            <path d="m9 12 2 2 4-4" stroke="#10b981" stroke-width="2.5"/>
+          </svg>
+        </div>
+        <div class="brand-info">
+          <span class="brand-name">SpamShield <span class="badge-accent">AI</span></span>
+          <span class="brand-sub">SMS Threat Intelligence</span>
+        </div>
+      </div>
+
+      <div class="nav-actions">
+        <div class="system-status" id="systemStatus" title="API Status">
+          <span class="status-dot"></span>
+          <span class="status-label" id="statusText">Model Ready</span>
+        </div>
+        <button class="nav-btn" id="benchmarkBtn" type="button" title="View Model Specs & Accuracy">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <path d="M18 20V10M12 20V4M6 20v-6"/>
+          </svg>
+          <span class="btn-text">Benchmarks</span>
+        </button>
+        <button class="theme-toggle" id="themeToggle" type="button" aria-label="Toggle theme" title="Toggle theme">
+          <svg class="sun-icon" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <circle cx="12" cy="12" r="5"/><path d="M12 1v2M12 21v2M4.22 4.22l1.42 1.42M18.36 18.36l1.42 1.42M1 12h2M21 12h2M4.22 19.78l1.42-1.42M18.36 5.64l1.42-1.42"/>
+          </svg>
+          <svg class="moon-icon" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/>
+          </svg>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <main class="main-container">
+    <!-- Hero Section -->
+    <section class="hero-section">
+      <div class="hero-pill">
+        <span class="sparkle">✦</span> High-Precision NLP Security Engine
+      </div>
+      <h1 class="hero-title">
+        Detect SMS Spam, Scams & Phishing <span class="gradient-text">Instantly</span>
+      </h1>
+      <p class="hero-description">
+        Analyze incoming SMS messages with a machine-learning model trained on real-world mobile threats. Detect scam patterns, deceptive links, and urgency signals in under 50ms.
+      </p>
+
+      <!-- Metric Pills -->
+      <div class="hero-stats">
+        <div class="stat-item">
+          <span class="stat-val">98.65%</span>
+          <span class="stat-lbl">Model Accuracy</span>
+        </div>
+        <div class="stat-divider"></div>
+        <div class="stat-item">
+          <span class="stat-val">97.56%</span>
+          <span class="stat-lbl">Spam Precision</span>
+        </div>
+        <div class="stat-divider"></div>
+        <div class="stat-item">
+          <span class="stat-val">&lt; 30ms</span>
+          <span class="stat-lbl">Inference Latency</span>
+        </div>
+        <div class="stat-divider"></div>
+        <div class="stat-item">
+          <span class="stat-val">100%</span>
+          <span class="stat-lbl">Local & Private</span>
+        </div>
+      </div>
+    </section>
+
+    <!-- Workspace Grid -->
+    <div class="app-grid">
+      <!-- Input Card -->
+      <section class="card input-card">
+        <div class="card-header">
+          <div class="header-left">
+            <h2 class="card-title">
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                <path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/>
+              </svg>
+              Message Inspector
+            </h2>
+            <span class="card-hint">Paste an SMS to evaluate risk</span>
+          </div>
+          <div class="card-tools">
+            <button class="tool-btn" id="pasteBtn" type="button" title="Paste from clipboard">
+              <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                <rect x="8" y="2" width="8" height="4" rx="1" ry="1"/>
+                <path d="M16 4h2a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2V6a2 2 0 0 1 2-2h2"/>
+              </svg>
+              Paste
+            </button>
+            <button class="tool-btn" id="randomBtn" type="button" title="Load random sample">
+              <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                <path d="M21.5 2v6h-6M2.5 22v-6h6M2 11.5a10 10 0 0 1 18.8-4.3M22 12.5a10 10 0 0 1-18.8 4.2"/>
+              </svg>
+              Random
+            </button>
+            <button class="tool-btn" id="clearBtn" type="button" title="Clear message">
+              <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                <polyline points="3 6 5 6 21 6"/>
+                <path d="M19 6v14a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2V6m3 0V4a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2"/>
+              </svg>
+              Clear
+            </button>
+          </div>
+        </div>
+
+        <div class="textarea-wrapper">
+          <textarea
+            id="message"
+            maxlength="1000"
+            rows="5"
+            placeholder="Type or paste any SMS message here to analyze (e.g., lottery reward, urgent bank verification, package tracker, casual chat)..."
+            spellcheck="false"
+          ></textarea>
+        </div>
+
+        <!-- Live Heuristics & Counter Toolbar -->
+        <div class="textarea-meta">
+          <div class="heuristics-bar" id="heuristicsBar">
+            <span class="meta-tag" id="wordCountTag">0 words</span>
+            <span class="meta-tag" id="linkTag" hidden>🔗 Link found</span>
+            <span class="meta-tag" id="phoneTag" hidden>📞 Phone found</span>
+            <span class="meta-tag" id="urgencyTag" hidden>⚡ Urgency found</span>
+          </div>
+          <div class="counter-box">
+            <span id="counter">0 / 1000</span>
+          </div>
+        </div>
+
+        <!-- Sample Presets -->
+        <div class="preset-box">
+          <span class="preset-label">Test Samples:</span>
+          <div class="preset-chips">
+            <button class="chip" data-category="spam" data-text="Congratulations! You've won a £1000 gift card. Click http://bit.ly/claim-now to claim your free prize today!">
+              <span class="chip-dot spam"></span> Prize Scam
+            </button>
+            <button class="chip" data-category="spam" data-text="URGENT: Your bank account has been suspended due to suspicious activity. Call 09061234567 immediately to verify.">
+              <span class="chip-dot spam"></span> Urgent Bank Alert
+            </button>
+            <button class="chip" data-category="spam" data-text="USPS: Your package could not be delivered due to incomplete street address. Please update details at: usps-postdelivery.com">
+              <span class="chip-dot spam"></span> Package Phishing
+            </button>
+            <button class="chip" data-category="ham" data-text="Hey, are we still meeting for lunch tomorrow at 1? Let me know if that time works.">
+              <span class="chip-dot ham"></span> Casual Meetup
+            </button>
+            <button class="chip" data-category="ham" data-text="Can you pick up some milk and eggs on your way home? Thanks so much!">
+              <span class="chip-dot ham"></span> Grocery Note
+            </button>
+            <button class="chip" data-category="ham" data-text="Your one-time authentication passcode is 749210. Valid for 10 minutes. Please do not share this code with anyone.">
+              <span class="chip-dot ham"></span> 2FA Security Code
+            </button>
+          </div>
+        </div>
+
+        <!-- Error Container -->
+        <div id="error" class="error-banner" role="alert" hidden>
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <circle cx="12" cy="12" r="10"/><line x1="12" y1="8" x2="12" y2="12"/><line x1="12" y1="16" x2="12.01" y2="16"/>
+          </svg>
+          <span id="errorMsg"></span>
+        </div>
+
+        <!-- Action Row -->
+        <div class="card-footer">
+          <div class="footer-hint">
+            <kbd>Ctrl</kbd> + <kbd>Enter</kbd> to analyze
+          </div>
+          <button id="analyzeBtn" class="btn btn-primary" type="button">
+            <span class="spinner" hidden></span>
+            <svg class="btn-icon" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+              <polygon points="13 2 3 14 12 14 11 22 21 10 12 10 13 2"/>
+            </svg>
+            <span class="label">Analyze Message</span>
+          </button>
+        </div>
+      </section>
+
+      <!-- Analysis Result Card -->
+      <section id="result" class="card result-card" hidden aria-live="polite">
+        <div class="result-header">
+          <div class="result-badge-wrap">
+            <div id="badge" class="result-icon-badge"></div>
+          </div>
+          <div class="result-title-group">
+            <div class="verdict-row">
+              <h2 id="verdict" class="verdict-text"></h2>
+              <span id="riskLevelPill" class="risk-pill"></span>
+            </div>
+            <p id="verdictSub" class="verdict-desc"></p>
+          </div>
+        </div>
+
+        <!-- Confidence Gauge & Progress -->
+        <div class="confidence-box">
+          <div class="confidence-labels">
+            <span class="metric-title">Model Confidence Score</span>
+            <span id="confText" class="metric-score">0.0%</span>
+          </div>
+          <div class="meter-track">
+            <div id="bar" class="meter-fill"></div>
+          </div>
+          <div class="meter-ticks">
+            <span>Low Risk (0-30%)</span>
+            <span>Uncertain (30-70%)</span>
+            <span>High Risk (70-100%)</span>
+          </div>
+        </div>
+
+        <!-- Detail Breakdown Cards Grid -->
+        <div class="breakdown-grid">
+          <!-- Influential Keyword Signals -->
+          <div class="detail-card">
+            <div class="detail-card-head">
+              <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                <path d="M20.59 13.41l-7.17 7.17a2 2 0 0 1-2.83 0L2 12V2h10l8.59 8.59a2 2 0 0 1 0 2.82z"/>
+                <line x1="7" y1="7" x2="7.01" y2="7"/>
+              </svg>
+              <span>Key Signal Triggers</span>
+            </div>
+            <div id="kwList" class="tags-container"></div>
+            <div id="kwEmpty" class="empty-state" hidden>No strong trigger keywords flagged.</div>
+          </div>
+
+          <!-- Heuristic Security Checks -->
+          <div class="detail-card">
+            <div class="detail-card-head">
+              <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                <path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/>
+              </svg>
+              <span>Heuristic Security Indicators</span>
+            </div>
+            <div class="checklist" id="securityChecklist">
+              <div class="check-item" id="checkLinks">
+                <span class="check-icon">✓</span>
+                <span class="check-label">Suspicious Links / URLs</span>
+                <span class="check-status" id="statusLinks">None Detected</span>
+              </div>
+              <div class="check-item" id="checkUrgency">
+                <span class="check-icon">✓</span>
+                <span class="check-label">High-Pressure Urgency</span>
+                <span class="check-status" id="statusUrgency">None Detected</span>
+              </div>
+              <div class="check-item" id="checkPhone">
+                <span class="check-icon">✓</span>
+                <span class="check-label">Phone Numbers / Shortcodes</span>
+                <span class="check-status" id="statusPhone">None Detected</span>
+              </div>
+              <div class="check-item" id="checkShouting">
+                <span class="check-icon">✓</span>
+                <span class="check-label">Excessive Shouting (Caps)</span>
+                <span class="check-status" id="statusShouting">Normal</span>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Result Action Bar -->
+        <div class="result-actions-bar">
+          <div class="latency-info">
+            <span class="dot-online"></span>
+            <span>Analyzed in <strong id="latencyTime">18ms</strong> via Multinomial Naive Bayes</span>
+          </div>
+          <div class="result-btns">
+            <button class="btn btn-secondary" id="copyReportBtn" type="button">
+              <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                <rect x="9" y="9" width="13" height="13" rx="2" ry="2"/>
+                <path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/>
+              </svg>
+              Copy Report
+            </button>
+            <button class="btn btn-secondary" id="newScanBtn" type="button">
+              <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                <line x1="12" y1="5" x2="12" y2="19"/>
+                <line x1="5" y1="12" x2="19" y2="12"/>
+              </svg>
+              New Inspection
+            </button>
+          </div>
+        </div>
+      </section>
+
+      <!-- Scan History Section -->
+      <section id="historyCard" class="card history-card" hidden>
+        <div class="card-header">
+          <div class="header-left">
+            <h2 class="card-title">
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                <circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/>
+              </svg>
+              Recent Scans
+            </h2>
+            <span id="historyCountBadge" class="count-badge">0</span>
+          </div>
+          <div class="history-controls">
+            <div class="filter-tabs">
+              <button class="filter-tab active" data-filter="all">All</button>
+              <button class="filter-tab" data-filter="Spam">Spam</button>
+              <button class="filter-tab" data-filter="Ham">Safe</button>
+            </div>
+            <button id="clearHistory" class="tool-btn danger" type="button" title="Clear all history">
+              Clear All
+            </button>
+          </div>
+        </div>
+
+        <ul id="historyList" class="history-list"></ul>
+      </section>
+    </div>
+  </main>
+
+  <!-- Model Benchmarks & Architecture Modal -->
+  <div id="benchmarkModal" class="modal-overlay" hidden>
+    <div class="modal-dialog">
+      <div class="modal-header">
+        <div class="modal-title-group">
+          <h3>Model Architecture & Performance</h3>
+          <p>Trained and evaluated on the UCI SMS Spam Collection benchmark</p>
+        </div>
+        <button class="modal-close" id="closeModalBtn" type="button" aria-label="Close modal">&times;</button>
+      </div>
+
+      <div class="modal-body">
+        <div class="benchmark-grid">
+          <div class="metric-card highlight">
+            <span class="mc-label">Production Model</span>
+            <span class="mc-val">Multinomial NB</span>
+            <span class="mc-desc">Chosen for high precision & minimal false positives</span>
+          </div>
+          <div class="metric-card">
+            <span class="mc-label">Test Accuracy</span>
+            <span class="mc-val">98.65%</span>
+            <span class="mc-desc">Overall classification correctness</span>
+          </div>
+          <div class="metric-card">
+            <span class="mc-label">Spam Precision</span>
+            <span class="mc-val">97.56%</span>
+            <span class="mc-desc">97.6% of flagged messages are true spam</span>
+          </div>
+          <div class="metric-card">
+            <span class="mc-label">F1-Score</span>
+            <span class="mc-val">0.9449</span>
+            <span class="mc-desc">Harmonic mean of precision & recall</span>
+          </div>
+        </div>
+
+        <h4 class="modal-subheading">Model Comparison (5-Fold Cross Validation)</h4>
+        <div class="table-wrap">
+          <table class="benchmark-table">
+            <thead>
+              <tr>
+                <th>Algorithm</th>
+                <th>Accuracy</th>
+                <th>Precision</th>
+                <th>Recall</th>
+                <th>F1 Score</th>
+                <th>Status</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr class="selected-row">
+                <td><strong>Multinomial Naive Bayes</strong></td>
+                <td>98.65%</td>
+                <td>97.56%</td>
+                <td>91.60%</td>
+                <td>0.9449</td>
+                <td><span class="tag-badge active">Production</span></td>
+              </tr>
+              <tr>
+                <td>Support Vector Machine (Linear)</td>
+                <td>98.16%</td>
+                <td>93.75%</td>
+                <td>91.60%</td>
+                <td>0.9266</td>
+                <td><span class="tag-badge">Evaluated</span></td>
+              </tr>
+              <tr>
+                <td>Logistic Regression</td>
+                <td>97.29%</td>
+                <td>85.03%</td>
+                <td>95.42%</td>
+                <td>0.8993</td>
+                <td><span class="tag-badge">Evaluated</span></td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+
+        <h4 class="modal-subheading">Confusion Matrix Heatmaps</h4>
+        <div class="matrix-image-container">
+          <img src="confusion_matrices.png" alt="Confusion Matrices for Evaluated Models" class="matrix-img" onerror="this.style.display='none'">
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Toast Notification Container -->
+  <div id="toastContainer" class="toast-container" aria-live="polite"></div>
+
+  <!-- Footer -->
+  <footer class="footer">
+    <div class="footer-content">
+      <div class="footer-brand">
+        <span class="brand-dot"></span>
+        <span>SpamShield AI Engine</span>
+      </div>
+      <div class="footer-details">
+        Built with Python · scikit-learn · Flask · HTML5 · CSS3 · Vanilla JS — Trained on UCI SMS Spam Collection
+      </div>
+    </div>
+  </footer>
+
+  <script src="script.js"></script>
+</body>
+</html>

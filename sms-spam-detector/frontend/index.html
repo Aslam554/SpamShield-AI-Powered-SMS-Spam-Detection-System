@@ -1,0 +1,77 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>SpamShield – AI SMS Spam Detector</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <nav class="nav">
+    <div class="brand">
+      <svg width="28" height="28" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+        <path d="M12 2l8 3v6c0 5-3.4 9.3-8 11-4.6-1.7-8-6-8-11V5l8-3z" fill="url(#g)"/>
+        <path d="M8.5 12.2l2.4 2.4 4.6-4.9" stroke="#fff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+        <defs><linearGradient id="g" x1="4" y1="2" x2="20" y2="22"><stop stop-color="#7c5cfc"/><stop offset="1" stop-color="#3b82f6"/></linearGradient></defs>
+      </svg>
+      <span>SpamShield</span>
+    </div>
+    <span class="pill">ML-powered</span>
+  </nav>
+
+  <main class="container">
+    <section class="hero">
+      <h1>Is Your Message Safe?</h1>
+      <p>Paste any SMS and our trained model will tell you whether it looks like spam.</p>
+    </section>
+
+    <section class="card">
+      <label for="message" class="sr-only">SMS message</label>
+      <textarea id="message" maxlength="1000" placeholder="Type or paste an SMS message here…"></textarea>
+      <div class="row">
+        <span id="counter" class="muted">0 / 1000</span>
+        <div class="actions">
+          <button id="clearBtn" class="btn ghost" type="button">Clear</button>
+          <button id="analyzeBtn" class="btn primary" type="button">
+            <span class="spinner" hidden></span><span class="label">Analyze Message</span>
+          </button>
+        </div>
+      </div>
+      <p id="error" class="error" role="alert" hidden></p>
+
+      <div class="examples">
+        <span class="muted">Try an example:</span>
+        <button class="chip" data-text="Congratulations! You've won a £1000 gift card. Click http://bit.ly/claim-now to claim your free prize today!">Prize scam</button>
+        <button class="chip" data-text="URGENT! Your account has been suspended. Call 09061234567 now to verify your details.">Account alert</button>
+        <button class="chip" data-text="Hey, are we still meeting for lunch tomorrow at 1? Let me know.">Friend</button>
+        <button class="chip" data-text="Can you pick up some milk on your way home? Thanks!">Everyday</button>
+      </div>
+    </section>
+
+    <section id="result" class="card result" hidden aria-live="polite">
+      <div class="result-head">
+        <div id="badge" class="badge"></div>
+        <div>
+          <h2 id="verdict"></h2>
+          <p class="muted" id="verdictSub"></p>
+        </div>
+      </div>
+      <div class="meter-label"><span>Model confidence</span><strong id="confText"></strong></div>
+      <div class="meter"><div id="bar" class="bar"></div></div>
+      <div id="kwWrap" class="kw" hidden>
+        <span class="muted">Words that influenced the result:</span>
+        <div id="kwList"></div>
+      </div>
+      <p class="note">The confidence is the model's probability score, not a guarantee of correctness. Highlighted words are keyword signals learned from the training data.</p>
+    </section>
+  </main>
+
+  <footer class="footer">
+    Built with Python · scikit-learn · Flask · HTML · CSS · JavaScript — trained on the UCI SMS Spam Collection
+  </footer>
+  <script src="script.js"></script>
+</body>
+</html>
